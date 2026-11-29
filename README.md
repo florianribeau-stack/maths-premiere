@@ -65,6 +65,20 @@ App.registerChapter({
 
 Le chapitre apparaît alors automatiquement à l'accueil, avec ses 6 cartes.
 
+## Code d'accès
+
+Au premier lancement, le site demande un code d'accès. Une fois le bon code saisi, l'appareil ne le redemande plus. La saisie ignore les majuscules, les espaces et les tirets.
+
+Le code n'est écrit **nulle part** dans le site : `js/moteur.js` ne contient que son empreinte SHA-256 (`ACCESS_HASH`). Pour changer de code, par exemple s'il a trop circulé :
+
+```powershell
+node outils/nouveau-code.mjs
+```
+
+Le script affiche le nouveau code (note-le, il n'est enregistré nulle part) et met à jour l'empreinte. Valide et publie ensuite la modification : tous les appareils redemanderont le code, y compris ceux qui avaient déjà l'accès.
+
+C'est un filtre pour les visiteurs, pas une protection forte : sans serveur, quelqu'un d'à l'aise avec les outils de développement du navigateur peut contourner l'écran. Pour une vraie protection, il faut un contrôle côté hébergeur (par exemple Cloudflare Access).
+
 ## Données enregistrées (localStorage)
 
 | Clé | Contenu |
@@ -75,6 +89,7 @@ Le chapitre apparaît alors automatiquement à l'accueil, avec ses 6 cartes.
 | `mp:bacExam` | épreuve en cours (reprise après rechargement) |
 | `mp:reprise` | dernier endroit visité (« Reprendre là où je me suis arrêté ») |
 | `mp:iaConfig` | adresse et code du correcteur IA |
+| `mp:acces` | empreinte du code d'accès accepté sur cet appareil |
 
 Au premier lancement, les données de l'ancienne page `second-degre.html`, la première version du site (`historique2nd`, `scores2nd`, `coursVus`, `bacExam`, `iaConfig`), sont **copiées** dans les nouvelles clés. Les anciennes clés ne sont jamais effacées.
 

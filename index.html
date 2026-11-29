@@ -12,6 +12,18 @@
 </head>
 <body>
 
+<!-- ======== CODE D'ACCÈS (affiché avant tout, tant que l'appareil n'a pas saisi le bon code) ======== -->
+<div class="gate" id="gate" hidden>
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <div class="gate-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1>Maths Première</h1>
+    <p>Entre le code d'accès qu'on t'a donné.</p>
+    <input class="field gate-field" id="gateCode" type="text" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="Code d'accès" aria-label="Code d'accès">
+    <p class="gate-msg" id="gateMsg" role="alert"></p>
+    <button class="btn btn-primary" type="submit">Entrer</button>
+  </form>
+</div>
+
 <main>
   <!-- Barre « Retour aux chapitres » (visible dans tous les écrans d'un chapitre) -->
   <div class="chapbar" id="chapBar" hidden>

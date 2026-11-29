@@ -604,3 +604,17 @@ table.ctab td.miss { color: var(--primary); font-weight: 700; }
 .gfig .pt { fill: currentColor; }
 .gfig text { fill: currentColor; font-family: var(--font-math); font-size: 15px; }
 .gfig text.len { fill: var(--primary); font-size: 13px; }
+
+/* =====================================================================
+   CODE D'ACCÈS
+   ===================================================================== */
+body.locked main, body.locked .bottombar { display: none !important; }
+.gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: var(--s2); background: var(--bg); }
+.gate[hidden] { display: none; }
+.gate-card { width: 100%; max-width: 380px; display: grid; gap: var(--s2); text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--shadow); padding: var(--s4) var(--s3); }
+.gate-icon { width: 56px; height: 56px; margin: 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--primary-soft); color: var(--primary); }
+.gate-card h1 { font-size: var(--fs-title); font-weight: 800; margin: 0; }
+.gate-card p { margin: 0; color: var(--text-2); }
+.gate-field { width: 100%; text-align: center; font-family: var(--font); font-size: 20px; letter-spacing: .08em; text-transform: uppercase; }
+.gate-field::placeholder { text-transform: none; letter-spacing: 0; font-size: 16px; }
+.gate-msg { min-height: 1.2em; color: var(--bad) !important; font-size: var(--fs-small); font-weight: 600; }
