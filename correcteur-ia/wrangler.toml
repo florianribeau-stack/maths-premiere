@@ -1,0 +1,15 @@
+name = "second-degre-correcteur"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Origines autorisées à appeler le correcteur, séparées par des virgules.
+# "*" = toutes (le code d'accès protège quand même le service).
+# Si tu héberges le site, mets son adresse, par exemple : "https://monsite.pages.dev"
+# Un fichier ouvert directement depuis le disque envoie l'origine "null".
+ALLOWED_ORIGINS = "*"
+
+# Secrets à définir (jamais dans ce fichier) :
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put ACCESS_CODE
